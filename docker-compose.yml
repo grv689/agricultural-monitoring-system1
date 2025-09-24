@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  agricultural-pipeline:
+    build: .
+    container_name: agricultural-monitoring-pipeline
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    command: ["python", "main.py", "full", "--days", "3"]
+    
+  # Optional: Add a Jupyter notebook service for data exploration
+  jupyter:
+    image: jupyter/scipy-notebook:latest
+    container_name: agricultural-jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./data:/home/jovyan/data
+      - ./notebooks:/home/jovyan/notebooks
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    command: start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
+    
+  # Optional: Add a simple web interface for monitoring
+  web-monitor:
+    build: .
+    container_name: agricultural-web-monitor
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./web:/app/web
+    command: ["python", "-m", "http.server", "5000", "--directory", "/app/web"]
+    depends_on:
+      - agricultural-pipeline

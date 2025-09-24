@@ -1,0 +1,787 @@
+2025-09-23 15:07:36,975 - __main__ - INFO - Generating 3 days of sample data
+2025-09-23 15:07:37,082 - __main__ - INFO - Generated 3 sample files:
+2025-09-23 15:07:37,083 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:07:37,083 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:07:37,083 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:07:37,083 - __main__ - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:07:37,101 - src.pipeline - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:07:37,101 - src.pipeline - INFO - Step 1: Data Ingestion
+2025-09-23 15:07:37,101 - src.pipeline - INFO - Found 3 files to process
+2025-09-23 15:07:37,101 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:07:37,104 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:07:37,108 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet with 1210 records
+2025-09-23 15:07:37,108 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:07:37,109 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:07:37,113 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet with 1210 records
+2025-09-23 15:07:37,113 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:07:37,115 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:07:37,118 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet with 1210 records
+2025-09-23 15:07:37,118 - src.pipeline - INFO - Step 2: Data Transformation
+2025-09-23 15:07:37,118 - src.transformation - INFO - Starting data transformation for 3630 records
+2025-09-23 15:07:37,119 - src.transformation - INFO - Starting data cleaning for 3630 records
+2025-09-23 15:07:37,119 - src.transformation - INFO - Removed 30 duplicate records
+2025-09-23 15:07:37,124 - src.transformation - INFO - Filled 33 missing values, dropped 30 records
+2025-09-23 15:07:37,124 - src.transformation - INFO - Data cleaning completed: 3600 records remaining
+2025-09-23 15:07:37,124 - src.transformation - INFO - Processing timestamps
+2025-09-23 15:07:37,144 - src.transformation - INFO - Timestamp processing completed
+2025-09-23 15:07:37,144 - src.transformation - INFO - Detecting outliers using z-score method
+2025-09-23 15:07:37,153 - src.transformation - INFO - Detected 39 outliers
+2025-09-23 15:07:37,153 - src.transformation - INFO - Correcting outliers
+2025-09-23 15:07:37,154 - src.transformation - INFO - Corrected 10 outliers for temperature with median value 20.10067299473937
+2025-09-23 15:07:37,154 - src.transformation - INFO - Corrected 8 outliers for humidity with median value 60.75083831760922
+2025-09-23 15:07:37,155 - src.transformation - INFO - Corrected 12 outliers for soil_moisture with median value 49.20572647003347
+2025-09-23 15:07:37,156 - src.transformation - INFO - Corrected 9 outliers for light_intensity with median value 43.759104975487276
+2025-09-23 15:07:37,156 - src.transformation - INFO - Applying calibration
+2025-09-23 15:07:37,156 - src.transformation - INFO - Applied calibration to 720 temperature readings
+2025-09-23 15:07:37,157 - src.transformation - INFO - Applied calibration to 720 humidity readings
+2025-09-23 15:07:37,157 - src.transformation - INFO - Applied calibration to 720 soil_moisture readings
+2025-09-23 15:07:37,158 - src.transformation - INFO - Applied calibration to 720 light_intensity readings
+2025-09-23 15:07:37,158 - src.transformation - INFO - Applied calibration to 720 battery_level readings
+2025-09-23 15:07:37,158 - src.transformation - INFO - Detecting anomalous readings
+2025-09-23 15:07:37,159 - src.transformation - INFO - Detected 11 anomalous readings for humidity
+2025-09-23 15:07:37,160 - src.transformation - INFO - Detected 7 anomalous readings for light_intensity
+2025-09-23 15:07:37,160 - src.transformation - INFO - Detected 16 anomalous readings for battery_level
+2025-09-23 15:07:37,160 - src.transformation - INFO - Total anomalous readings detected: 34
+2025-09-23 15:07:37,160 - src.transformation - INFO - Calculating 7-day rolling averages
+2025-09-23 15:07:37,164 - src.pipeline - ERROR - Transformation step failed: incompatible index of inserted column with frame index
+2025-09-23 15:07:37,165 - src.pipeline - ERROR - Pipeline failed: Transformation failed: incompatible index of inserted column with frame index
+2025-09-23 15:07:37,166 - src.pipeline - INFO - Pipeline cleanup completed
+2025-09-23 15:07:37,166 - __main__ - ERROR - Pipeline failed: Transformation failed: incompatible index of inserted column with frame index
+2025-09-23 15:08:16,163 - __main__ - INFO - Generating 3 days of sample data
+2025-09-23 15:08:16,237 - __main__ - INFO - Generated 3 sample files:
+2025-09-23 15:08:16,237 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:08:16,237 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:08:16,237 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:08:16,237 - __main__ - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:08:16,256 - src.pipeline - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:08:16,256 - src.pipeline - INFO - Step 1: Data Ingestion
+2025-09-23 15:08:16,256 - src.pipeline - INFO - Found 3 files to process
+2025-09-23 15:08:16,256 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:08:16,265 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:08:16,274 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet with 1210 records
+2025-09-23 15:08:16,274 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:08:16,275 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:08:16,279 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet with 1210 records
+2025-09-23 15:08:16,279 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:08:16,280 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:08:16,283 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet with 1210 records
+2025-09-23 15:08:16,284 - src.pipeline - INFO - Step 2: Data Transformation
+2025-09-23 15:08:16,284 - src.transformation - INFO - Starting data transformation for 3630 records
+2025-09-23 15:08:16,284 - src.transformation - INFO - Starting data cleaning for 3630 records
+2025-09-23 15:08:16,286 - src.transformation - INFO - Removed 30 duplicate records
+2025-09-23 15:08:16,291 - src.transformation - INFO - Filled 34 missing values, dropped 30 records
+2025-09-23 15:08:16,291 - src.transformation - INFO - Data cleaning completed: 3600 records remaining
+2025-09-23 15:08:16,291 - src.transformation - INFO - Processing timestamps
+2025-09-23 15:08:16,312 - src.transformation - INFO - Timestamp processing completed
+2025-09-23 15:08:16,312 - src.transformation - INFO - Detecting outliers using z-score method
+2025-09-23 15:08:16,322 - src.transformation - INFO - Detected 49 outliers
+2025-09-23 15:08:16,322 - src.transformation - INFO - Correcting outliers
+2025-09-23 15:08:16,323 - src.transformation - INFO - Corrected 16 outliers for temperature with median value 19.94642478814162
+2025-09-23 15:08:16,323 - src.transformation - INFO - Corrected 6 outliers for humidity with median value 60.590429964236776
+2025-09-23 15:08:16,324 - src.transformation - INFO - Corrected 18 outliers for soil_moisture with median value 50.2218109123836
+2025-09-23 15:08:16,325 - src.transformation - INFO - Corrected 9 outliers for light_intensity with median value 43.45208492272366
+2025-09-23 15:08:16,325 - src.transformation - INFO - Applying calibration
+2025-09-23 15:08:16,325 - src.transformation - INFO - Applied calibration to 720 temperature readings
+2025-09-23 15:08:16,326 - src.transformation - INFO - Applied calibration to 720 humidity readings
+2025-09-23 15:08:16,326 - src.transformation - INFO - Applied calibration to 720 soil_moisture readings
+2025-09-23 15:08:16,327 - src.transformation - INFO - Applied calibration to 720 light_intensity readings
+2025-09-23 15:08:16,327 - src.transformation - INFO - Applied calibration to 720 battery_level readings
+2025-09-23 15:08:16,327 - src.transformation - INFO - Detecting anomalous readings
+2025-09-23 15:08:16,328 - src.transformation - INFO - Detected 6 anomalous readings for humidity
+2025-09-23 15:08:16,329 - src.transformation - INFO - Detected 9 anomalous readings for light_intensity
+2025-09-23 15:08:16,329 - src.transformation - INFO - Detected 10 anomalous readings for battery_level
+2025-09-23 15:08:16,329 - src.transformation - INFO - Total anomalous readings detected: 25
+2025-09-23 15:08:16,329 - src.transformation - INFO - Calculating 7-day rolling averages
+2025-09-23 15:08:16,344 - src.transformation - INFO - Rolling average calculation completed
+2025-09-23 15:08:16,344 - src.transformation - INFO - Data transformation completed: 3600 records processed
+2025-09-23 15:08:16,344 - src.pipeline - INFO - Step 3: Data Quality Validation
+2025-09-23 15:08:16,344 - src.validation - INFO - Starting data quality validation for 3600 records
+2025-09-23 15:08:16,344 - src.validation - INFO - Validating data types
+2025-09-23 15:08:16,350 - src.validation - ERROR - Type validation failed: Parser Error: syntax error at or near "SELECT"
+LINE 14:                 DESCRIBE SELECT * FROM temp_data
+                                  ^
+2025-09-23 15:08:16,350 - src.validation - INFO - Validating value ranges
+2025-09-23 15:08:16,362 - src.validation - INFO - Range validation completed: True
+2025-09-23 15:08:16,362 - src.validation - INFO - Detecting data gaps
+2025-09-23 15:08:16,368 - src.validation - ERROR - Gap detection failed: Catalog Error: Scalar Function with name date does not exist!
+Did you mean "day"?
+LINE 3:                 MIN(DATE(timestamp)) as min_date,
+                            ^
+2025-09-23 15:08:16,368 - src.validation - INFO - Profiling data quality
+2025-09-23 15:08:16,377 - src.validation - INFO - Data quality profiling completed. Quality score: 97.94
+2025-09-23 15:08:16,377 - src.validation - INFO - Data quality validation completed. Issues found: 1
+2025-09-23 15:08:16,377 - src.pipeline - WARNING - Validation issues found: ['Data type validation failed']
+2025-09-23 15:08:16,377 - src.pipeline - INFO - Step 4: Data Storage
+2025-09-23 15:08:16,377 - src.storage - INFO - Saving with date_sensor partitioning strategy
+2025-09-23 15:08:16,378 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:08:16,378 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,378 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,380 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,386 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,398 - src.storage - INFO - Saved partition for sensor SENSOR_001: 95 records
+2025-09-23 15:08:16,398 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,398 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,400 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,402 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,402 - src.storage - INFO - Saved partition for sensor SENSOR_002: 95 records
+2025-09-23 15:08:16,403 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,403 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,404 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,406 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,406 - src.storage - INFO - Saved partition for sensor SENSOR_003: 95 records
+2025-09-23 15:08:16,406 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,406 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,408 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,409 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,410 - src.storage - INFO - Saved partition for sensor SENSOR_004: 95 records
+2025-09-23 15:08:16,410 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,410 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,412 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,413 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,413 - src.storage - INFO - Saved partition for sensor SENSOR_005: 95 records
+2025-09-23 15:08:16,414 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,414 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,415 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,417 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,417 - src.storage - INFO - Saved partition for sensor SENSOR_006: 95 records
+2025-09-23 15:08:16,418 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,418 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,419 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,421 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,421 - src.storage - INFO - Saved partition for sensor SENSOR_007: 95 records
+2025-09-23 15:08:16,422 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,422 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,423 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,425 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,425 - src.storage - INFO - Saved partition for sensor SENSOR_008: 95 records
+2025-09-23 15:08:16,426 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,426 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,427 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,428 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,429 - src.storage - INFO - Saved partition for sensor SENSOR_009: 95 records
+2025-09-23 15:08:16,429 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,429 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,430 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:08:16,432 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-01/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,432 - src.storage - INFO - Saved partition for sensor SENSOR_010: 95 records
+2025-09-23 15:08:16,432 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:08:16,433 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:08:16,433 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,433 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,434 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,436 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,436 - src.storage - INFO - Saved partition for sensor SENSOR_001: 120 records
+2025-09-23 15:08:16,437 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,437 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,438 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,439 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,440 - src.storage - INFO - Saved partition for sensor SENSOR_002: 120 records
+2025-09-23 15:08:16,440 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,440 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,441 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,443 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,443 - src.storage - INFO - Saved partition for sensor SENSOR_003: 120 records
+2025-09-23 15:08:16,444 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,444 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,445 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,447 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,447 - src.storage - INFO - Saved partition for sensor SENSOR_004: 120 records
+2025-09-23 15:08:16,447 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,447 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,448 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,450 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,450 - src.storage - INFO - Saved partition for sensor SENSOR_005: 120 records
+2025-09-23 15:08:16,451 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,451 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,452 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,454 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,454 - src.storage - INFO - Saved partition for sensor SENSOR_006: 120 records
+2025-09-23 15:08:16,455 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,455 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,456 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,457 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,458 - src.storage - INFO - Saved partition for sensor SENSOR_007: 120 records
+2025-09-23 15:08:16,458 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,458 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,459 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,461 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,461 - src.storage - INFO - Saved partition for sensor SENSOR_008: 120 records
+2025-09-23 15:08:16,461 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,461 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,463 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,464 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,464 - src.storage - INFO - Saved partition for sensor SENSOR_009: 120 records
+2025-09-23 15:08:16,464 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,464 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,466 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,467 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-02/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,468 - src.storage - INFO - Saved partition for sensor SENSOR_010: 120 records
+2025-09-23 15:08:16,468 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:08:16,468 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:08:16,468 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,468 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,470 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,471 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,471 - src.storage - INFO - Saved partition for sensor SENSOR_001: 120 records
+2025-09-23 15:08:16,472 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,472 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,473 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,474 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,475 - src.storage - INFO - Saved partition for sensor SENSOR_002: 120 records
+2025-09-23 15:08:16,475 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,475 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,477 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,478 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,478 - src.storage - INFO - Saved partition for sensor SENSOR_003: 120 records
+2025-09-23 15:08:16,479 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,479 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,480 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,481 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,482 - src.storage - INFO - Saved partition for sensor SENSOR_004: 120 records
+2025-09-23 15:08:16,482 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,482 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,483 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,484 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,485 - src.storage - INFO - Saved partition for sensor SENSOR_005: 120 records
+2025-09-23 15:08:16,485 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,485 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,487 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,488 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,488 - src.storage - INFO - Saved partition for sensor SENSOR_006: 120 records
+2025-09-23 15:08:16,488 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,488 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,490 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,491 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,491 - src.storage - INFO - Saved partition for sensor SENSOR_007: 120 records
+2025-09-23 15:08:16,492 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,492 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,493 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,495 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,495 - src.storage - INFO - Saved partition for sensor SENSOR_008: 120 records
+2025-09-23 15:08:16,495 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,495 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,497 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,498 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,499 - src.storage - INFO - Saved partition for sensor SENSOR_009: 120 records
+2025-09-23 15:08:16,499 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,499 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,501 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:08:16,503 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-03/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,503 - src.storage - INFO - Saved partition for sensor SENSOR_010: 120 records
+2025-09-23 15:08:16,503 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:08:16,504 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:08:16,504 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,504 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,506 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,507 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:08:16,508 - src.storage - INFO - Saved partition for sensor SENSOR_001: 25 records
+2025-09-23 15:08:16,508 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,508 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,510 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,511 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:08:16,512 - src.storage - INFO - Saved partition for sensor SENSOR_002: 25 records
+2025-09-23 15:08:16,512 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,512 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,513 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,514 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:08:16,515 - src.storage - INFO - Saved partition for sensor SENSOR_003: 25 records
+2025-09-23 15:08:16,515 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,515 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,516 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,517 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:08:16,518 - src.storage - INFO - Saved partition for sensor SENSOR_004: 25 records
+2025-09-23 15:08:16,518 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,518 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,519 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,521 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:08:16,521 - src.storage - INFO - Saved partition for sensor SENSOR_005: 25 records
+2025-09-23 15:08:16,521 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,521 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,523 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,524 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:08:16,524 - src.storage - INFO - Saved partition for sensor SENSOR_006: 25 records
+2025-09-23 15:08:16,524 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,524 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,526 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,527 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:08:16,528 - src.storage - INFO - Saved partition for sensor SENSOR_007: 25 records
+2025-09-23 15:08:16,528 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,528 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,529 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,530 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:08:16,531 - src.storage - INFO - Saved partition for sensor SENSOR_008: 25 records
+2025-09-23 15:08:16,531 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,531 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,532 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,533 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:08:16,534 - src.storage - INFO - Saved partition for sensor SENSOR_009: 25 records
+2025-09-23 15:08:16,534 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,534 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:08:16,535 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:08:16,536 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816/date=2023-06-04/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:08:16,537 - src.storage - INFO - Saved partition for sensor SENSOR_010: 25 records
+2025-09-23 15:08:16,537 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:08:16,537 - src.storage - INFO - Storage completed: 40 files created
+2025-09-23 15:08:16,537 - src.pipeline - INFO - Step 5: Generating Reports
+2025-09-23 15:08:16,537 - src.validation - INFO - Generating data quality report
+2025-09-23 15:08:16,585 - src.validation - INFO - Data quality report saved to: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_150816.csv
+2025-09-23 15:08:16,585 - src.pipeline - INFO - Pipeline completed successfully
+2025-09-23 15:08:16,587 - src.pipeline - INFO - Pipeline cleanup completed
+2025-09-23 15:08:16,587 - __main__ - INFO - Pipeline completed successfully!
+2025-09-23 15:08:16,587 - __main__ - INFO - Files processed: 3
+2025-09-23 15:08:16,587 - __main__ - INFO - Records processed: 3600
+2025-09-23 15:08:16,587 - __main__ - INFO - Data stored at: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_150816
+2025-09-23 15:08:16,587 - __main__ - INFO - Files created: 40
+2025-09-23 15:08:16,587 - __main__ - INFO - Data quality score: 97.94
+2025-09-23 15:08:16,587 - __main__ - INFO - Reports generated:
+2025-09-23 15:08:16,587 - __main__ - INFO -   - data_quality_csv: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_150816.csv
+2025-09-23 15:08:16,587 - __main__ - INFO -   - pipeline_summary_json: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/pipeline_summary_20250923_150816.json
+2025-09-23 15:11:23,158 - __main__ - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:11:23,177 - src.pipeline - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:11:23,177 - src.pipeline - INFO - Step 1: Data Ingestion
+2025-09-23 15:11:23,177 - src.pipeline - INFO - Found 3 files to process
+2025-09-23 15:11:23,177 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:11:23,186 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:11:23,195 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet with 1210 records
+2025-09-23 15:11:23,195 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:11:23,197 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:11:23,200 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet with 1210 records
+2025-09-23 15:11:23,200 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:11:23,201 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:11:23,205 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet with 1210 records
+2025-09-23 15:11:23,206 - src.pipeline - INFO - Step 2: Data Transformation
+2025-09-23 15:11:23,206 - src.transformation - INFO - Starting data transformation for 3630 records
+2025-09-23 15:11:23,206 - src.transformation - INFO - Starting data cleaning for 3630 records
+2025-09-23 15:11:23,209 - src.transformation - INFO - Removed 30 duplicate records
+2025-09-23 15:11:23,214 - src.transformation - INFO - Filled 29 missing values, dropped 30 records
+2025-09-23 15:11:23,214 - src.transformation - INFO - Data cleaning completed: 3600 records remaining
+2025-09-23 15:11:23,214 - src.transformation - INFO - Processing timestamps
+2025-09-23 15:11:23,234 - src.transformation - INFO - Timestamp processing completed
+2025-09-23 15:11:23,234 - src.transformation - INFO - Detecting outliers using z-score method
+2025-09-23 15:11:23,244 - src.transformation - INFO - Detected 37 outliers
+2025-09-23 15:11:23,244 - src.transformation - INFO - Correcting outliers
+2025-09-23 15:11:23,245 - src.transformation - INFO - Corrected 13 outliers for temperature with median value 20.288916844088927
+2025-09-23 15:11:23,246 - src.transformation - INFO - Corrected 4 outliers for humidity with median value 60.58726011679626
+2025-09-23 15:11:23,247 - src.transformation - INFO - Corrected 14 outliers for soil_moisture with median value 50.301237160347384
+2025-09-23 15:11:23,247 - src.transformation - INFO - Corrected 6 outliers for light_intensity with median value 225.31236509194494
+2025-09-23 15:11:23,248 - src.transformation - INFO - Applying calibration
+2025-09-23 15:11:23,248 - src.transformation - INFO - Applied calibration to 720 temperature readings
+2025-09-23 15:11:23,249 - src.transformation - INFO - Applied calibration to 720 humidity readings
+2025-09-23 15:11:23,249 - src.transformation - INFO - Applied calibration to 720 soil_moisture readings
+2025-09-23 15:11:23,249 - src.transformation - INFO - Applied calibration to 720 light_intensity readings
+2025-09-23 15:11:23,250 - src.transformation - INFO - Applied calibration to 720 battery_level readings
+2025-09-23 15:11:23,250 - src.transformation - INFO - Detecting anomalous readings
+2025-09-23 15:11:23,251 - src.transformation - INFO - Detected 9 anomalous readings for humidity
+2025-09-23 15:11:23,251 - src.transformation - INFO - Detected 7 anomalous readings for light_intensity
+2025-09-23 15:11:23,251 - src.transformation - INFO - Detected 8 anomalous readings for battery_level
+2025-09-23 15:11:23,252 - src.transformation - INFO - Total anomalous readings detected: 24
+2025-09-23 15:11:23,252 - src.transformation - INFO - Calculating 7-day rolling averages
+2025-09-23 15:11:23,266 - src.transformation - INFO - Rolling average calculation completed
+2025-09-23 15:11:23,266 - src.transformation - INFO - Data transformation completed: 3600 records processed
+2025-09-23 15:11:23,266 - src.pipeline - INFO - Step 3: Data Quality Validation
+2025-09-23 15:11:23,266 - src.validation - INFO - Starting data quality validation for 3600 records
+2025-09-23 15:11:23,266 - src.validation - INFO - Validating data types
+2025-09-23 15:11:23,271 - src.validation - ERROR - Type validation failed: Parser Error: syntax error at or near "SELECT"
+LINE 14:                 DESCRIBE SELECT * FROM temp_data
+                                  ^
+2025-09-23 15:11:23,272 - src.validation - INFO - Validating value ranges
+2025-09-23 15:11:23,283 - src.validation - INFO - Range validation completed: True
+2025-09-23 15:11:23,283 - src.validation - INFO - Detecting data gaps
+2025-09-23 15:11:23,289 - src.validation - ERROR - Gap detection failed: Catalog Error: Scalar Function with name date does not exist!
+Did you mean "day"?
+LINE 3:                 MIN(DATE(timestamp)) as min_date,
+                            ^
+2025-09-23 15:11:23,289 - src.validation - INFO - Profiling data quality
+2025-09-23 15:11:23,298 - src.validation - INFO - Data quality profiling completed. Quality score: 98.31
+2025-09-23 15:11:23,298 - src.validation - INFO - Data quality validation completed. Issues found: 1
+2025-09-23 15:11:23,298 - src.pipeline - WARNING - Validation issues found: ['Data type validation failed']
+2025-09-23 15:11:23,298 - src.pipeline - INFO - Step 4: Data Storage
+2025-09-23 15:11:23,298 - src.storage - INFO - Saving with none partitioning strategy
+2025-09-23 15:11:23,298 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151123/data.parquet
+2025-09-23 15:11:23,298 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:11:23,301 - src.storage - INFO - Data prepared for storage: 3600 records
+2025-09-23 15:11:23,322 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151123/data.parquet
+2025-09-23 15:11:23,324 - src.storage - INFO - Storage completed: 1 files created
+2025-09-23 15:11:23,324 - src.pipeline - INFO - Step 5: Generating Reports
+2025-09-23 15:11:23,324 - src.validation - INFO - Generating data quality report
+2025-09-23 15:11:23,327 - src.validation - INFO - Data quality report saved to: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_151123.csv
+2025-09-23 15:11:23,328 - src.pipeline - INFO - Pipeline completed successfully
+2025-09-23 15:11:23,329 - src.pipeline - INFO - Pipeline cleanup completed
+2025-09-23 15:11:23,329 - __main__ - INFO - Pipeline completed successfully!
+2025-09-23 15:11:23,329 - __main__ - INFO - Files processed: 3
+2025-09-23 15:11:23,329 - __main__ - INFO - Records processed: 3600
+2025-09-23 15:11:23,329 - __main__ - INFO - Data stored at: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151123
+2025-09-23 15:11:23,329 - __main__ - INFO - Files created: 1
+2025-09-23 15:11:23,329 - __main__ - INFO - Data quality score: 98.31
+2025-09-23 15:11:23,329 - __main__ - INFO - Reports generated:
+2025-09-23 15:11:23,329 - __main__ - INFO -   - data_quality_csv: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_151123.csv
+2025-09-23 15:11:23,330 - __main__ - INFO -   - pipeline_summary_json: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/pipeline_summary_20250923_151123.json
+2025-09-23 15:19:19,444 - __main__ - INFO - Generating 3 days of sample data
+2025-09-23 15:19:19,560 - __main__ - INFO - Generated 3 sample files:
+2025-09-23 15:19:19,561 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:19:19,561 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:19:19,561 - __main__ - INFO -   - /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:19:19,561 - __main__ - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:19:19,580 - src.pipeline - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:19:19,580 - src.pipeline - INFO - Step 1: Data Ingestion
+2025-09-23 15:19:19,580 - src.pipeline - INFO - Found 3 files to process
+2025-09-23 15:19:19,580 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:19:19,589 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:19:19,597 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet with 1210 records
+2025-09-23 15:19:19,597 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:19:19,598 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:19:19,602 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet with 1210 records
+2025-09-23 15:19:19,602 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:19:19,603 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:19:19,606 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet with 1210 records
+2025-09-23 15:19:19,606 - src.pipeline - INFO - Step 2: Data Transformation
+2025-09-23 15:19:19,606 - src.transformation - INFO - Starting data transformation for 3630 records
+2025-09-23 15:19:19,606 - src.transformation - INFO - Starting data cleaning for 3630 records
+2025-09-23 15:19:19,608 - src.transformation - INFO - Removed 30 duplicate records
+2025-09-23 15:19:19,613 - src.transformation - INFO - Filled 28 missing values, dropped 30 records
+2025-09-23 15:19:19,613 - src.transformation - INFO - Data cleaning completed: 3600 records remaining
+2025-09-23 15:19:19,613 - src.transformation - INFO - Processing timestamps
+2025-09-23 15:19:19,633 - src.transformation - INFO - Timestamp processing completed
+2025-09-23 15:19:19,633 - src.transformation - INFO - Detecting outliers using z-score method
+2025-09-23 15:19:19,643 - src.transformation - INFO - Detected 48 outliers
+2025-09-23 15:19:19,643 - src.transformation - INFO - Correcting outliers
+2025-09-23 15:19:19,644 - src.transformation - INFO - Corrected 16 outliers for temperature with median value 20.022650764595618
+2025-09-23 15:19:19,645 - src.transformation - INFO - Corrected 6 outliers for humidity with median value 58.91208749859914
+2025-09-23 15:19:19,646 - src.transformation - INFO - Corrected 15 outliers for soil_moisture with median value 49.73310766600261
+2025-09-23 15:19:19,646 - src.transformation - INFO - Corrected 11 outliers for light_intensity with median value 43.72866837354535
+2025-09-23 15:19:19,646 - src.transformation - INFO - Applying calibration
+2025-09-23 15:19:19,647 - src.transformation - INFO - Applied calibration to 720 temperature readings
+2025-09-23 15:19:19,647 - src.transformation - INFO - Applied calibration to 720 humidity readings
+2025-09-23 15:19:19,648 - src.transformation - INFO - Applied calibration to 720 soil_moisture readings
+2025-09-23 15:19:19,648 - src.transformation - INFO - Applied calibration to 720 light_intensity readings
+2025-09-23 15:19:19,648 - src.transformation - INFO - Applied calibration to 720 battery_level readings
+2025-09-23 15:19:19,648 - src.transformation - INFO - Detecting anomalous readings
+2025-09-23 15:19:19,649 - src.transformation - INFO - Detected 8 anomalous readings for humidity
+2025-09-23 15:19:19,650 - src.transformation - INFO - Detected 5 anomalous readings for light_intensity
+2025-09-23 15:19:19,650 - src.transformation - INFO - Detected 13 anomalous readings for battery_level
+2025-09-23 15:19:19,650 - src.transformation - INFO - Total anomalous readings detected: 26
+2025-09-23 15:19:19,650 - src.transformation - INFO - Calculating 7-day rolling averages
+2025-09-23 15:19:19,665 - src.transformation - INFO - Rolling average calculation completed
+2025-09-23 15:19:19,665 - src.transformation - INFO - Data transformation completed: 3600 records processed
+2025-09-23 15:19:19,665 - src.pipeline - INFO - Step 3: Data Quality Validation
+2025-09-23 15:19:19,665 - src.validation - INFO - Starting data quality validation for 3600 records
+2025-09-23 15:19:19,665 - src.validation - INFO - Validating data types
+2025-09-23 15:19:19,671 - src.validation - ERROR - Type validation failed: Parser Error: syntax error at or near "SELECT"
+LINE 14:                 DESCRIBE SELECT * FROM temp_data
+                                  ^
+2025-09-23 15:19:19,671 - src.validation - INFO - Validating value ranges
+2025-09-23 15:19:19,682 - src.validation - INFO - Range validation completed: True
+2025-09-23 15:19:19,682 - src.validation - INFO - Detecting data gaps
+2025-09-23 15:19:19,689 - src.validation - ERROR - Gap detection failed: Catalog Error: Scalar Function with name date does not exist!
+Did you mean "day"?
+LINE 3:                 MIN(DATE(timestamp)) as min_date,
+                            ^
+2025-09-23 15:19:19,689 - src.validation - INFO - Profiling data quality
+2025-09-23 15:19:19,697 - src.validation - INFO - Data quality profiling completed. Quality score: 97.94
+2025-09-23 15:19:19,697 - src.validation - INFO - Data quality validation completed. Issues found: 1
+2025-09-23 15:19:19,697 - src.pipeline - WARNING - Validation issues found: ['Data type validation failed']
+2025-09-23 15:19:19,697 - src.pipeline - INFO - Step 4: Data Storage
+2025-09-23 15:19:19,697 - src.storage - INFO - Saving with date_sensor partitioning strategy
+2025-09-23 15:19:19,698 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:19:19,698 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,698 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,700 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,706 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,718 - src.storage - INFO - Saved partition for sensor SENSOR_001: 95 records
+2025-09-23 15:19:19,719 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,719 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,720 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,722 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,722 - src.storage - INFO - Saved partition for sensor SENSOR_002: 95 records
+2025-09-23 15:19:19,723 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,723 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,724 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,726 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,726 - src.storage - INFO - Saved partition for sensor SENSOR_003: 95 records
+2025-09-23 15:19:19,726 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,726 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,728 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,729 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,730 - src.storage - INFO - Saved partition for sensor SENSOR_004: 95 records
+2025-09-23 15:19:19,730 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,730 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,732 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,733 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,733 - src.storage - INFO - Saved partition for sensor SENSOR_005: 95 records
+2025-09-23 15:19:19,734 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,734 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,735 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,737 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,737 - src.storage - INFO - Saved partition for sensor SENSOR_006: 95 records
+2025-09-23 15:19:19,737 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,737 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,738 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,740 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,740 - src.storage - INFO - Saved partition for sensor SENSOR_007: 95 records
+2025-09-23 15:19:19,740 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,740 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,742 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,743 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,744 - src.storage - INFO - Saved partition for sensor SENSOR_008: 95 records
+2025-09-23 15:19:19,744 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,744 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,745 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,746 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,747 - src.storage - INFO - Saved partition for sensor SENSOR_009: 95 records
+2025-09-23 15:19:19,747 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,747 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,748 - src.storage - INFO - Data prepared for storage: 95 records
+2025-09-23 15:19:19,749 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-01/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,750 - src.storage - INFO - Saved partition for sensor SENSOR_010: 95 records
+2025-09-23 15:19:19,750 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:19:19,751 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:19:19,751 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,751 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,752 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,754 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,754 - src.storage - INFO - Saved partition for sensor SENSOR_001: 120 records
+2025-09-23 15:19:19,755 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,755 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,756 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,757 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,758 - src.storage - INFO - Saved partition for sensor SENSOR_002: 120 records
+2025-09-23 15:19:19,758 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,758 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,759 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,761 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,761 - src.storage - INFO - Saved partition for sensor SENSOR_003: 120 records
+2025-09-23 15:19:19,762 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,762 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,763 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,764 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,764 - src.storage - INFO - Saved partition for sensor SENSOR_004: 120 records
+2025-09-23 15:19:19,765 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,765 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,766 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,768 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,768 - src.storage - INFO - Saved partition for sensor SENSOR_005: 120 records
+2025-09-23 15:19:19,769 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,769 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,770 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,771 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,772 - src.storage - INFO - Saved partition for sensor SENSOR_006: 120 records
+2025-09-23 15:19:19,772 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,772 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,774 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,775 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,775 - src.storage - INFO - Saved partition for sensor SENSOR_007: 120 records
+2025-09-23 15:19:19,776 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,776 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,777 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,778 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,779 - src.storage - INFO - Saved partition for sensor SENSOR_008: 120 records
+2025-09-23 15:19:19,779 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,779 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,780 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,782 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,782 - src.storage - INFO - Saved partition for sensor SENSOR_009: 120 records
+2025-09-23 15:19:19,782 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,782 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,784 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,785 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-02/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,786 - src.storage - INFO - Saved partition for sensor SENSOR_010: 120 records
+2025-09-23 15:19:19,786 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:19:19,786 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:19:19,787 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,787 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,788 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,789 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,790 - src.storage - INFO - Saved partition for sensor SENSOR_001: 120 records
+2025-09-23 15:19:19,790 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,790 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,791 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,793 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,793 - src.storage - INFO - Saved partition for sensor SENSOR_002: 120 records
+2025-09-23 15:19:19,793 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,793 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,795 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,796 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,796 - src.storage - INFO - Saved partition for sensor SENSOR_003: 120 records
+2025-09-23 15:19:19,797 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,797 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,798 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,799 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,800 - src.storage - INFO - Saved partition for sensor SENSOR_004: 120 records
+2025-09-23 15:19:19,800 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,800 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,802 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,803 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,804 - src.storage - INFO - Saved partition for sensor SENSOR_005: 120 records
+2025-09-23 15:19:19,804 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,804 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,805 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,807 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,807 - src.storage - INFO - Saved partition for sensor SENSOR_006: 120 records
+2025-09-23 15:19:19,807 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,807 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,809 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,810 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,811 - src.storage - INFO - Saved partition for sensor SENSOR_007: 120 records
+2025-09-23 15:19:19,811 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,811 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,813 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,814 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,814 - src.storage - INFO - Saved partition for sensor SENSOR_008: 120 records
+2025-09-23 15:19:19,815 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,815 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,816 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,817 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,818 - src.storage - INFO - Saved partition for sensor SENSOR_009: 120 records
+2025-09-23 15:19:19,818 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,818 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,820 - src.storage - INFO - Data prepared for storage: 120 records
+2025-09-23 15:19:19,821 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-03/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,821 - src.storage - INFO - Saved partition for sensor SENSOR_010: 120 records
+2025-09-23 15:19:19,821 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:19:19,822 - src.storage - INFO - Saving sensor partitions
+2025-09-23 15:19:19,822 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,822 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,823 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,825 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_001/data.parquet
+2025-09-23 15:19:19,825 - src.storage - INFO - Saved partition for sensor SENSOR_001: 25 records
+2025-09-23 15:19:19,825 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,825 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,827 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,828 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_002/data.parquet
+2025-09-23 15:19:19,829 - src.storage - INFO - Saved partition for sensor SENSOR_002: 25 records
+2025-09-23 15:19:19,829 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,829 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,830 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,831 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_003/data.parquet
+2025-09-23 15:19:19,832 - src.storage - INFO - Saved partition for sensor SENSOR_003: 25 records
+2025-09-23 15:19:19,832 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,832 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,833 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,834 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_004/data.parquet
+2025-09-23 15:19:19,835 - src.storage - INFO - Saved partition for sensor SENSOR_004: 25 records
+2025-09-23 15:19:19,835 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,835 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,836 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,838 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_005/data.parquet
+2025-09-23 15:19:19,838 - src.storage - INFO - Saved partition for sensor SENSOR_005: 25 records
+2025-09-23 15:19:19,838 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,838 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,840 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,841 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_006/data.parquet
+2025-09-23 15:19:19,841 - src.storage - INFO - Saved partition for sensor SENSOR_006: 25 records
+2025-09-23 15:19:19,842 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,842 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,843 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,845 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_007/data.parquet
+2025-09-23 15:19:19,845 - src.storage - INFO - Saved partition for sensor SENSOR_007: 25 records
+2025-09-23 15:19:19,845 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,845 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,847 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,848 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_008/data.parquet
+2025-09-23 15:19:19,848 - src.storage - INFO - Saved partition for sensor SENSOR_008: 25 records
+2025-09-23 15:19:19,848 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,848 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,850 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,851 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_009/data.parquet
+2025-09-23 15:19:19,851 - src.storage - INFO - Saved partition for sensor SENSOR_009: 25 records
+2025-09-23 15:19:19,852 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,852 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:19:19,853 - src.storage - INFO - Data prepared for storage: 25 records
+2025-09-23 15:19:19,854 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919/date=2023-06-04/sensor_id=SENSOR_010/data.parquet
+2025-09-23 15:19:19,855 - src.storage - INFO - Saved partition for sensor SENSOR_010: 25 records
+2025-09-23 15:19:19,855 - src.storage - INFO - Created 10 sensor partitions
+2025-09-23 15:19:19,855 - src.storage - INFO - Storage completed: 40 files created
+2025-09-23 15:19:19,855 - src.pipeline - INFO - Step 5: Generating Reports
+2025-09-23 15:19:19,855 - src.validation - INFO - Generating data quality report
+2025-09-23 15:19:19,859 - src.validation - INFO - Data quality report saved to: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_151919.csv
+2025-09-23 15:19:19,859 - src.pipeline - INFO - Pipeline completed successfully
+2025-09-23 15:19:19,861 - src.pipeline - INFO - Pipeline cleanup completed
+2025-09-23 15:19:19,861 - __main__ - INFO - Pipeline completed successfully!
+2025-09-23 15:19:19,861 - __main__ - INFO - Files processed: 3
+2025-09-23 15:19:19,861 - __main__ - INFO - Records processed: 3600
+2025-09-23 15:19:19,861 - __main__ - INFO - Data stored at: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_151919
+2025-09-23 15:19:19,861 - __main__ - INFO - Files created: 40
+2025-09-23 15:19:19,861 - __main__ - INFO - Data quality score: 97.94
+2025-09-23 15:19:19,861 - __main__ - INFO - Reports generated:
+2025-09-23 15:19:19,861 - __main__ - INFO -   - data_quality_csv: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_151919.csv
+2025-09-23 15:19:19,861 - __main__ - INFO -   - pipeline_summary_json: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/pipeline_summary_20250923_151919.json
+2025-09-23 15:20:10,803 - __main__ - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:20:10,821 - src.pipeline - INFO - Starting agricultural monitoring pipeline
+2025-09-23 15:20:10,821 - src.pipeline - INFO - Step 1: Data Ingestion
+2025-09-23 15:20:10,821 - src.pipeline - INFO - Found 3 files to process
+2025-09-23 15:20:10,821 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:20:10,833 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet
+2025-09-23 15:20:10,841 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-02.parquet with 1210 records
+2025-09-23 15:20:10,841 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:20:10,843 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet
+2025-09-23 15:20:10,846 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-03.parquet with 1210 records
+2025-09-23 15:20:10,846 - src.ingestion - INFO - Processing file: /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:20:10,847 - src.ingestion - INFO - Successfully read 1210 records from /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet
+2025-09-23 15:20:10,850 - src.ingestion - INFO - Successfully processed /Users/tijiljha/Documents/SHARE FOLDER/data/raw/2023-06-01.parquet with 1210 records
+2025-09-23 15:20:10,851 - src.pipeline - INFO - Step 2: Data Transformation
+2025-09-23 15:20:10,851 - src.transformation - INFO - Starting data transformation for 3630 records
+2025-09-23 15:20:10,851 - src.transformation - INFO - Starting data cleaning for 3630 records
+2025-09-23 15:20:10,854 - src.transformation - INFO - Removed 30 duplicate records
+2025-09-23 15:20:10,859 - src.transformation - INFO - Filled 28 missing values, dropped 30 records
+2025-09-23 15:20:10,859 - src.transformation - INFO - Data cleaning completed: 3600 records remaining
+2025-09-23 15:20:10,859 - src.transformation - INFO - Processing timestamps
+2025-09-23 15:20:10,878 - src.transformation - INFO - Timestamp processing completed
+2025-09-23 15:20:10,878 - src.transformation - INFO - Detecting outliers using z-score method
+2025-09-23 15:20:10,888 - src.transformation - INFO - Detected 48 outliers
+2025-09-23 15:20:10,888 - src.transformation - INFO - Correcting outliers
+2025-09-23 15:20:10,889 - src.transformation - INFO - Corrected 16 outliers for temperature with median value 20.022650764595618
+2025-09-23 15:20:10,890 - src.transformation - INFO - Corrected 6 outliers for humidity with median value 58.91208749859914
+2025-09-23 15:20:10,891 - src.transformation - INFO - Corrected 15 outliers for soil_moisture with median value 49.73310766600261
+2025-09-23 15:20:10,891 - src.transformation - INFO - Corrected 11 outliers for light_intensity with median value 43.72866837354535
+2025-09-23 15:20:10,891 - src.transformation - INFO - Applying calibration
+2025-09-23 15:20:10,892 - src.transformation - INFO - Applied calibration to 720 temperature readings
+2025-09-23 15:20:10,892 - src.transformation - INFO - Applied calibration to 720 humidity readings
+2025-09-23 15:20:10,893 - src.transformation - INFO - Applied calibration to 720 soil_moisture readings
+2025-09-23 15:20:10,893 - src.transformation - INFO - Applied calibration to 720 light_intensity readings
+2025-09-23 15:20:10,893 - src.transformation - INFO - Applied calibration to 720 battery_level readings
+2025-09-23 15:20:10,894 - src.transformation - INFO - Detecting anomalous readings
+2025-09-23 15:20:10,894 - src.transformation - INFO - Detected 8 anomalous readings for humidity
+2025-09-23 15:20:10,895 - src.transformation - INFO - Detected 5 anomalous readings for light_intensity
+2025-09-23 15:20:10,895 - src.transformation - INFO - Detected 13 anomalous readings for battery_level
+2025-09-23 15:20:10,895 - src.transformation - INFO - Total anomalous readings detected: 26
+2025-09-23 15:20:10,895 - src.transformation - INFO - Calculating 7-day rolling averages
+2025-09-23 15:20:10,910 - src.transformation - INFO - Rolling average calculation completed
+2025-09-23 15:20:10,910 - src.transformation - INFO - Data transformation completed: 3600 records processed
+2025-09-23 15:20:10,910 - src.pipeline - INFO - Step 3: Data Quality Validation
+2025-09-23 15:20:10,910 - src.validation - INFO - Starting data quality validation for 3600 records
+2025-09-23 15:20:10,910 - src.validation - INFO - Validating data types
+2025-09-23 15:20:10,915 - src.validation - ERROR - Type validation failed: Parser Error: syntax error at or near "SELECT"
+LINE 14:                 DESCRIBE SELECT * FROM temp_data
+                                  ^
+2025-09-23 15:20:10,915 - src.validation - INFO - Validating value ranges
+2025-09-23 15:20:10,926 - src.validation - INFO - Range validation completed: True
+2025-09-23 15:20:10,926 - src.validation - INFO - Detecting data gaps
+2025-09-23 15:20:10,933 - src.validation - ERROR - Gap detection failed: Catalog Error: Scalar Function with name date does not exist!
+Did you mean "day"?
+LINE 3:                 MIN(DATE(timestamp)) as min_date,
+                            ^
+2025-09-23 15:20:10,933 - src.validation - INFO - Profiling data quality
+2025-09-23 15:20:10,942 - src.validation - INFO - Data quality profiling completed. Quality score: 97.94
+2025-09-23 15:20:10,942 - src.validation - INFO - Data quality validation completed. Issues found: 1
+2025-09-23 15:20:10,942 - src.pipeline - WARNING - Validation issues found: ['Data type validation failed']
+2025-09-23 15:20:10,942 - src.pipeline - INFO - Step 4: Data Storage
+2025-09-23 15:20:10,942 - src.storage - INFO - Saving with none partitioning strategy
+2025-09-23 15:20:10,942 - src.storage - INFO - Saving DataFrame to Parquet: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_152010/data.parquet
+2025-09-23 15:20:10,942 - src.storage - INFO - Preparing data for storage
+2025-09-23 15:20:10,945 - src.storage - INFO - Data prepared for storage: 3600 records
+2025-09-23 15:20:10,966 - src.storage - INFO - Saved Parquet file: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_152010/data.parquet
+2025-09-23 15:20:10,968 - src.storage - INFO - Storage completed: 1 files created
+2025-09-23 15:20:10,968 - src.pipeline - INFO - Step 5: Generating Reports
+2025-09-23 15:20:10,968 - src.validation - INFO - Generating data quality report
+2025-09-23 15:20:10,972 - src.validation - INFO - Data quality report saved to: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_152010.csv
+2025-09-23 15:20:10,972 - src.pipeline - INFO - Pipeline completed successfully
+2025-09-23 15:20:10,974 - src.pipeline - INFO - Pipeline cleanup completed
+2025-09-23 15:20:10,974 - __main__ - INFO - Pipeline completed successfully!
+2025-09-23 15:20:10,974 - __main__ - INFO - Files processed: 3
+2025-09-23 15:20:10,974 - __main__ - INFO - Records processed: 3600
+2025-09-23 15:20:10,974 - __main__ - INFO - Data stored at: /Users/tijiljha/Documents/SHARE FOLDER/data/processed/processed_20250923_152010
+2025-09-23 15:20:10,974 - __main__ - INFO - Files created: 1
+2025-09-23 15:20:10,974 - __main__ - INFO - Data quality score: 97.94
+2025-09-23 15:20:10,974 - __main__ - INFO - Reports generated:
+2025-09-23 15:20:10,974 - __main__ - INFO -   - data_quality_csv: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/data_quality_report_20250923_152010.csv
+2025-09-23 15:20:10,974 - __main__ - INFO -   - pipeline_summary_json: /Users/tijiljha/Documents/SHARE FOLDER/data/reports/pipeline_summary_20250923_152010.json
